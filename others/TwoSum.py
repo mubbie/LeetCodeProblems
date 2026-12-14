@@ -18,7 +18,6 @@ import random
 # for each item, iterate through the array again
 # when a sum is found, return it
 class Solution:
-    @staticmethod
     def twoSum(self, nums: list[int], target: int) -> list[int]:
         """
         BRUTE FORCE SOLUTION
@@ -30,7 +29,7 @@ class Solution:
             Worst case: O(n^2) as we need to iterate through the list twice
         """
         for i in range(0, len(nums)):
-            for j in range(0, len(nums)):
+            for j in range(i + 1, len(nums)):
                 if nums[i] + nums[j] == target:
                     return [i, j]
 

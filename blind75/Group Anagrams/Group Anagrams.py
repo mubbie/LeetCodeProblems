@@ -1,3 +1,6 @@
+from collections import defaultdict
+from typing import List
+
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
         output = defaultdict(list)
@@ -35,9 +38,9 @@ class Solution:
 #             return [[strs[0]]]
 
 #         # other cases
-#         tracker = set() 
-#         output = list() 
-#         process_idx = 0 
+#         tracker = set()
+#         output = list()
+#         process_idx = 0
 
 #         # Time Complexity: O(N^2) - where N is len(strs)
 #         # Total time complexity O(N^2 * (len(a) * len(b)))
@@ -80,4 +83,3 @@ class Solution:
 #             counter[char2] -= 1
 
 #         return True
-            
