@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
         ### naive solution (brute force) - Time complexity is O(n^2)
@@ -11,7 +13,7 @@ class Solution:
         #             print(output)
         #             return sorted(output)
         # return []
-        
+
         ### better solution
         tracking = dict()
         for i in range(len(nums)):

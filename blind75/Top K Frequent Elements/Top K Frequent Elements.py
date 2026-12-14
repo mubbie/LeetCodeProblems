@@ -1,3 +1,5 @@
+from typing import List
+
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
         ##### NAIVE SOLUTION - O(n log n) time complexity
@@ -20,21 +22,20 @@ class Solution:
         ##### BETTER SOLUTION
         count = {} # store the frequency of each number (O(n) time complexity)
         freq = [[] for i in range(len(nums) + 1)] # array same size as `nums`, where the index represents the frequency of elements in `nums` and the value would be the list of values with that frequency
-        
+
         for n in nums:
             count[n] = 1 + count.get(n, 0)
-            
+
         # because the max frequency of any number in nums can be len(nums)
         # the time complexity of this loop is O(n)
         for n, c in count.items():
             freq[c].append(n)
-        
+
         res = []
-        for i in range(len(freq) - 1, 0, -1): 
+        for i in range(len(freq) - 1, 0, -1):
             # iterate from the back of the freq array
             # we stop before 0 because 0 frequency means the number is not in the list
             for n in freq[i]:
                 res.append(n)
                 if len(res) == k:
                     return res
-        
